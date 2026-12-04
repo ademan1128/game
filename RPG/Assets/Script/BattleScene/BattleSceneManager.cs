@@ -26,8 +26,9 @@ public class BattleSceneManager : MonoBehaviour
     [SerializeField] private SkillCompatibility skillCompatibility;
     [SerializeField] private CardSpawner cardSpawner;
     [SerializeField] private SkillCardUI skillcardUI;
-
+    [SerializeField] private GameObject selectButton;
     private bool isUsingCards;
+    private bool isJudging = false;
 
     public BattleState state;
 
@@ -51,77 +52,23 @@ public class BattleSceneManager : MonoBehaviour
             enemySkillManager.SelectSkill();
             state = BattleState.SelectTurn;
             battleEventManager.CombatLog.OnNext("SelectTurnTurn");
+            battleEventManager.CombatLog.OnNext("技を選択してください");
         }
         else if (state == BattleState.SelectTurn)
         {
-            if (Keyboard.current.zKey.wasPressedThisFrame)
+            if (skillManager.SelectedSkill.Count == 3)
             {
-                skillManager.SelectSkill(0);
-
+                selectButton.SetActive(true);
             }
-            if (Keyboard.current.xKey.wasPressedThisFrame)
+            else
             {
-                skillManager.SelectSkill(1);
-            }
-            if (Keyboard.current.cKey.wasPressedThisFrame)
-            {
-                skillManager.SelectSkill(2);
-            }
-            if (Keyboard.current.vKey.wasPressedThisFrame)
-            {
-                skillManager.CancelSkill(0);
-
-            }
-            if (Keyboard.current.bKey.wasPressedThisFrame)
-            {
-                skillManager.CancelSkill(1);
-
-            }
-            if (Keyboard.current.nKey.wasPressedThisFrame)
-            {
-                skillManager.CancelSkill(2);
-
-            }
-            // プレイヤーのターン
-            if (Keyboard.current.spaceKey.wasPressedThisFrame)
-            {
-                if (skillManager.SelectedSkill.Count > 0)
-                {
-                    state = BattleState.JudgementTurn;
-                    battleEventManager.CombatLog.OnNext("JudgementTurn");
-                    
-                }
-                else
-                {
-                    battleEventManager.CombatLog.OnNext("技を選択してください");
-                }
+                selectButton.SetActive(false);
             }
         }
         else if (state == BattleState.JudgementTurn)
         {
-            // 勝敗判定
-            SkillData playerSkill = skillManager.SelectedSkill[0];
-            EnemySkillData enemySkill = enemySkillManager.SelectedSkill;
-            BattleResult result = skillCompatibility.CheckSkillType(playerSkill, enemySkill);
-
-            if (result == BattleResult.Win)
-            {
-                battleEventManager.CombatLog.OnNext("プレイヤーの勝ち");
-                battleEventManager.CombatLog.OnNext("Player's Turn");
-                state = BattleState.PlayerTurn;
-            }
-            else if (result == BattleResult.Lose)
-            {
-                battleEventManager.CombatLog.OnNext("敵の勝ち");
-                state = BattleState.EnemyTurn;
-                battleEventManager.CombatLog.OnNext("Enemy's Turn");
-            }
-            else
-            {
-                battleEventManager.CombatLog.OnNext("引き分け");
-                state = BattleState.DrawTurn;
-
-            }
+            selectButton.SetActive(false);
+            JudgementTurnProcess().Forget();
         }
         else if (state == BattleState.PlayerTurn)
         {
@@ -155,6 +102,40 @@ public class BattleSceneManager : MonoBehaviour
         }
     }
 
+    private async UniTask JudgementTurnProcess()
+    {
+
+        if (isJudging) return;
+
+        isJudging = true;
+
+        battleEventManager.CombatLog.OnNext("JudgementTurn");
+
+        SkillData playerSkill = skillManager.SelectedSkill[0];
+        EnemySkillData enemySkill = enemySkillManager.SelectedSkill;
+
+        BattleResult result = skillCompatibility.CheckSkillType(playerSkill, enemySkill);
+
+        await UniTask.Delay(500);
+
+        if (result == BattleResult.Win)
+        {
+            battleEventManager.CombatLog.OnNext("プレイヤーの勝ち");
+            state = BattleState.PlayerTurn;
+        }
+        else if (result == BattleResult.Lose)
+        {
+            battleEventManager.CombatLog.OnNext("敵の勝ち");
+            state = BattleState.EnemyTurn;
+        }
+        else
+        {
+            battleEventManager.CombatLog.OnNext("引き分け");
+            state = BattleState.DrawTurn;
+        }
+
+        isJudging = false;
+    }
 
     private async UniTask UsePlayerCards()
     {

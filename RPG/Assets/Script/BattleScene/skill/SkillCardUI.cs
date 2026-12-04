@@ -41,11 +41,14 @@ public class SkillCardUI : MonoBehaviour
 
     private void Update()
     {
-        if (battlescenemanager.state == BattleState.JudgementTurn)
+        if (battlescenemanager == null)
         {
-            Debug.Log("kesu");
-            Destroy(gameObject);
+            return;
         }
 
+        if (battlescenemanager.state == BattleState.JudgementTurn)
+        {
+            Destroy(gameObject);
+        }
     }
 }
