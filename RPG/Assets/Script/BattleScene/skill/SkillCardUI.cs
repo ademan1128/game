@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using DG.Tweening;
 
 public class SkillCardUI : MonoBehaviour
 {
@@ -11,6 +12,13 @@ public class SkillCardUI : MonoBehaviour
     private SkillManager skillManager;
     private int cardIndex;
     private bool isSelected = false;
+
+    private float originalY;
+
+    private void Start()
+    {
+        originalY = transform.localPosition.y;
+    }
 
     public void SetCard(SkillData skill, int index, SkillManager manager , BattleSceneManager battlemanager)
     {
@@ -25,18 +33,30 @@ public class SkillCardUI : MonoBehaviour
         if (!isSelected)
         {
             skillManager.SelectSkill(cardIndex);
-            isSelected = true;
+            SelectCard();
         }
         else
         {
             skillManager.CancelSkill(cardIndex);
-            isSelected = false;
+            CanselCard();
         }
     }
 
-    public void DestoryCard()
+    private void DestoryCard()
     {
         Destroy(gameObject); 
+    }
+
+    private void SelectCard()
+    {
+        isSelected = true;
+        transform.DOLocalMoveY(-125f, 0.2f).SetEase(Ease.OutQuad);
+    }
+
+    private void CanselCard()
+    {
+        isSelected = false;
+        transform.DOLocalMoveY(originalY, 0.2f).SetEase(Ease.OutQuad);
     }
 
     private void Update()

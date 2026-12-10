@@ -1,4 +1,5 @@
 using UnityEngine;
+using Cysharp.Threading.Tasks;
 
 public enum skillType
 {
@@ -15,10 +16,9 @@ public class SkillData : ScriptableObject
     public int damage;
 
     public SkillEffect[] effects;
-
 }
 
 public abstract class SkillEffect : ScriptableObject
 {
-    public abstract void Execute(BattleCharacter target);
+    public abstract UniTask Execute(BattleCharacter target);
 }

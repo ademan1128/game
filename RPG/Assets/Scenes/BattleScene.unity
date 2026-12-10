@@ -211,7 +211,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 275, y: 103}
+  m_AnchoredPosition: {x: 275, y: 175}
   m_SizeDelta: {x: 29.2981, y: 18.6357}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &272246535
@@ -682,7 +682,7 @@ Transform:
   m_GameObject: {fileID: 806934935}
   serializedVersion: 2
   m_LocalRotation: {x: 0.13052616, y: 0, z: 0, w: 0.9914449}
-  m_LocalPosition: {x: 0, y: -5, z: 5}
+  m_LocalPosition: {x: 0, y: -15, z: 15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -826,7 +826,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &915573870
 RectTransform:
   m_ObjectHideFlags: 0
@@ -844,7 +844,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 280, y: -76.4}
+  m_AnchoredPosition: {x: 280, y: -25}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &915573871
@@ -992,7 +992,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -265, y: 103}
+  m_AnchoredPosition: {x: -265, y: 175}
   m_SizeDelta: {x: 29.2981, y: 18.6357}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &961637619
@@ -1108,7 +1108,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: SELECT
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1564,15 +1564,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f3c6fef989d4c342ba9a15eb681560c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleSceneManager
-  battleComent: {fileID: 1923819724}
   battleEventManager: {fileID: 1923819727}
   skillManager: {fileID: 1478655986}
-  enemy: {fileID: 1905865389}
-  player: {fileID: 1851683642}
   enemySkillManager: {fileID: 1905865390}
   skillCompatibility: {fileID: 1905865386}
   cardSpawner: {fileID: 11085223}
-  skillcardUI: {fileID: -9208367515348624248, guid: 30b64633f02cb104cbe56379d02f2faf, type: 3}
+  enemy: {fileID: 1905865389}
+  player: {fileID: 1851683642}
   selectButton: {fileID: 915573869}
   state: 0
 --- !u!4 &1478655985
@@ -2008,6 +2006,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySkillManager
   enemy: {fileID: 1905865389}
   healthGauge: {fileID: 961637619}
+  battleEventManager: {fileID: 0}
 --- !u!1 &1923819722
 GameObject:
   m_ObjectHideFlags: 0
@@ -2044,7 +2043,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 22.4253, y: 103}
+  m_AnchoredPosition: {x: 22.4253, y: 175}
   m_SizeDelta: {x: 260.5912, y: 64.3467}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1923819724
@@ -2059,9 +2058,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e47c3031717f484f9aa003356e0a389, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleComent
-  battleEventManager: {fileID: 1923819727}
   _text: {fileID: 1923819725}
   _delayDuration: 0.1
+  speedUpMultiplier: 2
 --- !u!114 &1923819725
 MonoBehaviour:
   m_ObjectHideFlags: 0

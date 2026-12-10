@@ -1,7 +1,8 @@
 using UnityEngine;
-public class BattleCharacter : MonoBehaviour//全部のキャラの基底クラス(動きとか)
+using Cysharp.Threading.Tasks;
+public class BattleCharacter : MonoBehaviour
 {
-    [SerializeField] protected CharacterData  characterData;
+    [SerializeField] protected CharacterData characterData;
     [SerializeField] private BattleEventManager battleEventManager;
     [SerializeField] private HealthGauge healthGauge;
 
@@ -15,8 +16,8 @@ public class BattleCharacter : MonoBehaviour//全部のキャラの基底クラス(動きとか)
         currentHP = maxHP;
     }
 
-    //Damageを与えるではなく、TakeDamageでダメージを受ける処理
-    public void TakeDamage(int damage)
+    // ダメージを受ける処理
+    public async UniTask TakeDamage(int damage)
     {
         currentHP -= damage;
 
@@ -25,14 +26,15 @@ public class BattleCharacter : MonoBehaviour//全部のキャラの基底クラス(動きとか)
 
         healthGauge.SetGauge((float)currentHP / maxHP);
 
-        battleEventManager.CombatLog.OnNext("ダメージ：" + damage);
-        battleEventManager.CombatLog.OnNext("残りHP：" + currentHP);
-
+        await battleEventManager.ShowComment($"ダメージ：{damage}");
+        await battleEventManager.ShowComment($"残りHP：{currentHP}");
     }
 
-    //炎上状態異常を付与したときの処理
-    public void AddFire(int damage, int turns)
+    // 炎上状態異常を付与
+    public async UniTask AddFire(int damage, int turns)
     {
-        battleEventManager.CombatLog.OnNext($"炎上を付与！ ダメージ:{damage} ターン:{turns}");
+        await battleEventManager.ShowComment(
+            $"炎上を付与！ ダメージ:{damage} ターン:{turns}"
+        );
     }
 }
