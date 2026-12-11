@@ -8,7 +8,7 @@ public enum BattleResult
 
 public class SkillCompatibility : MonoBehaviour
 {
-    [SerializeField] public SkillManager skillManager;
+    [SerializeField] private SkillManager skillManager;
     public BattleResult CheckSkillType(SkillData playerSkill, EnemySkillData enemySkill)
     {
         skillType playerType = playerSkill.type;

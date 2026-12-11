@@ -137,10 +137,7 @@ public class BattleSceneManager : MonoBehaviour
         SkillData playerSkill = skillManager.SelectedSkill[0];
         EnemySkillData enemySkill = enemySkillManager.SelectedSkill;
 
-        BattleResult result = skillCompatibility.CheckSkillType(
-            playerSkill,
-            enemySkill
-        );
+        BattleResult result = skillCompatibility.CheckSkillType(playerSkill,enemySkill);
 
         if (result == BattleResult.Win)
         {

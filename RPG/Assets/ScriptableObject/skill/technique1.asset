@@ -15,5 +15,4 @@ MonoBehaviour:
   type: 1
   skillName: "\u30C6\u30AF\u30CB\u30C3\u30AF1"
   damage: 10
-  effects:
-  - {fileID: 11400000, guid: 17565267b3666764d8f06a0d1bc13bf0, type: 2}
+  effects: []

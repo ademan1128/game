@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 272398169c8de7f47a8ddfd466c68928, type: 3}
   m_Name: Fire Effect
   m_EditorClassIdentifier: Assembly-CSharp::FireEffect
-  damage: 10
+  damage: 3
   turns: 3
